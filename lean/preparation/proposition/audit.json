@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "提高 N 只会略去有限多个输入。原文和题面均允许略去这些小阶数。",
+      "clause": "positive-density-and-tail",
+      "conclusion": "图和边着色对所有充分大的 n 逐点存在，符合原问的肯定方向。",
+      "definitions": "0 < ε 严格要求正密度，同一个 ε 用于整个自然数尾部。",
+      "dependencies": "实数用于密度和边数比较，自然数用于阶数与阈值，量词直接写在 Lean 目标内。",
+      "hypotheses": "由 N ≤ n 判断某个 n 是否进入全称要求，构造本身允许随 n 改变。",
+      "nonvacuity": "每个 N 以上都有任意大的 n，且空图在 n 为正时无法满足正的二次边数下界。",
+      "quantifiers": "先存在实数 ε，再存在自然数阈值 N，最后对每个 n ≥ N 要求构造。",
+      "scope_and_credit": "第 273 页末式使用固定的 ε。Erdős 问题 810 的等价表述明确给出所有充分大的 n。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "孤立点仍是 Fin n 的元素并计入图的阶数。顶点参加四圈的条件另行定义。",
+      "clause": "graph-order",
+      "conclusion": "所得 G 恰有 n 个顶点，其无向边由邻接关系确定。",
+      "definitions": "Mathlib 的 SimpleGraph 具有对称且无自环的邻接关系，正好表示无向简单图。",
+      "dependencies": "依赖 Mathlib 的 SimpleGraph 和 Fin 对无向简单图及有限顶点集的表示。",
+      "hypotheses": "任意具体的 n 顶点图可通过重新编号放在 Fin n 上，顶点标号不附加数学要求。",
+      "nonvacuity": "SimpleGraph 允许选择边集，只有符合正密度下界的图才能成为目标的见证。",
+      "quantifiers": "对每个进入尾部的 n 都可以选取一张不同的图 G，其顶点类型为 Fin n。",
+      "scope_and_credit": "图 G 是第 264 页定义中的普通图。第 273 页提及的线性三元组系统提供构造依据。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "边数是整数，阈值的等号和非整数情形都可以由向上取整准确处理。",
+      "clause": "quadratic-edge-bound",
+      "conclusion": "Lean 把阈值写在 ≤ 左侧，等价于双语题面的边数 ≥ εn²。",
+      "definitions": "G.edgeSet.ncard 计无向边集的基数，每条无向边计一次，结果转换为实数。",
+      "dependencies": "有限顶点集保证边集有限，所以 ncard 在此处给出通常的无向边数。",
+      "hypotheses": "图的顶点数为 n，边数下界使用固定正 ε 乘上实数意义的 n 的平方。",
+      "nonvacuity": "正的二次边数下界约束所有足够大的 n，边数为 o(n²) 的图族无法满足。",
+      "quantifiers": "对整个尾部共用同一个正 ε，每个 n 选出的见证图都须满足这条实数不等式。",
+      "scope_and_credit": "第 273 页末式考察固定正密度。其前用 g(n;7,4) 和 r₄(n) 表述的是已有构造。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "把阈值提高到 1 后，对非边可以任选一种颜色来延拓函数。",
+      "clause": "palette-size",
+      "conclusion": "实际使用的颜色是 Fin n 的一个子集，因此全图使用的颜色数至多为 n。",
+      "definitions": "Fin n 提供 n 个可用颜色。相邻端点互换时颜色一致，使其定义无向边的颜色。",
+      "dependencies": "Fin n 的基数给出颜色表大小，反向一致性将有序顶点对的取值落实到无向边。",
+      "hypotheses": "hasRainbowFourCycles 的反向一致性只施加在邻接端点上，非邻接端点的颜色取值可以任意延拓。",
+      "nonvacuity": "颜色可以跨不同四圈重复，颜色上界仍约束全图所有边的色数。",
+      "quantifiers": "对每个 n 和它的见证图选择一次颜色函数，所有四圈共用这一配色。",
+      "scope_and_credit": "第 273 页末式右端为 n，系数是一。上界必须保留这一常数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "重复顶点的闭游走被排除。同一圈旋转或反向后仍满足相同要求。",
+      "clause": "four-cycle-definition",
+      "conclusion": "每个四圈都进入颜色检查，包括同一顶点集合上存在弦的情形。",
+      "definitions": "四圈由六个顶点不等式与四个依次相连的邻接条件定义。",
+      "dependencies": "SimpleGraph.Adj 与 pairwiseDistinctFour 共同表达四圈的顶点及边条件。",
+      "hypotheses": "只需四条圈边存在。a 与 c 或 b 与 d 之间可以有额外的边。",
+      "nonvacuity": "四个不同顶点及它们的四条圈边可同时成立，存在四圈时实际触发色彩约束。",
+      "quantifiers": "hasRainbowFourCycles 对每一个满足 isFourCycle 的有序顶点四元组作同一检查。",
+      "scope_and_credit": "第 264 页明确将 L 的所有副本按一般子图计数，故冻结稿计入带弦四圈。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一对相对边同色也违反目标。弦边在自己属于某个四圈时按该圈的四条边处理。",
+      "clause": "pairwise-distinct-colors",
+      "conclusion": "相邻圈边和相对圈边均参加比较，满足全部四条边都异色的要求。",
+      "definitions": "取色依次对应 ab、bc、cd、da，pairwiseDistinctFour 展开为六个颜色不等式。",
+      "dependencies": "全称检查复用同一个 G、color 与 isFourCycle。判别四个颜色的定义与判别顶点的定义一致。",
+      "hypotheses": "四圈条件成立才施加颜色比较。邻接边反向同色保证了无向配色的一致性。",
+      "nonvacuity": "四个不同顶点令四条圈边互不相同，颜色间的六组比较都有明确对象。",
+      "quantifiers": "在已经固定的图和配色中，对每一个合法的四圈检查四个颜色两两不同。",
+      "scope_and_credit": "第 264 页对 totally multicolored 的定义适用于该四圈。第 273 页的路径定理各有自己的目标图。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "阈值为整数时向上取整保留等号。若采用向下取整，充分大的 n 上可缩小固定 ε 以得到同一存在命题。",
+      "clause": "rounding-and-deletion",
+      "conclusion": "删边后每个仍存在的四圈原来就已存在，故合法性保持。反向由恰好边数直接推出下界。",
+      "definitions": "χ_S 对恰有 n 个顶点、e 条边的图及所有合法配色取颜色数最小值。",
+      "dependencies": "等价性依赖整数边数和四圈颜色条件在删边下保持。Lean 目标直接采用基数下界。",
+      "hypotheses": "从边数达到下界的图中保留向上取整条边，保留全部顶点和这些边的已有颜色。",
+      "nonvacuity": "如果阈值超过简单图可能的边数，精确边数和下界两种形式都不会出现见证。",
+      "quantifiers": "固定 ε 和一个尾部 n 后，边数下界与具有恰好向上取整条边的见证逐点等价。",
+      "scope_and_credit": "这是第 273 页末式与冻结命题的等价改写，保留了正密度、原顶点数和至多 n 色。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "051a52d463f53391854a95628889c56ce472d9e4e5f87fb658a0c63a50a54854",
+  "repository": "lean4human/L4H-20261216-085851-F4BC-DenseGraphsWithRainbowFourCycles",
+  "reviewer_operation": "site-review-i1wBSshA60JS4K4ap9qK99HVcHA3qPt_P8VsOBpjwcc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "冻结命题完整表达第 273 页的正密度四圈问题。第 264 页定义确定一般子图和精确边数，Erdős 问题 810 确定所有充分大的 n。证明将给出每个尾部 n 的见证，否证将说明任给正密度常数和阶数阈值，总有一个达到阈值的 n 无法构造。管理记录三条引文对应原问、索引及相关结果。2006 年第 150 页定理 4 排除完全二分图，后一句报告更强问题在 C₄ 上开放。三条引文的已定位内容均未给出冻结题目的完整证明或否证。管理回读中的学科、来源、表述和合集共五个分类键与原发布请求一致。",
+  "source_digest": "bea6377143c6a5c0a578b4b64e0af1e2c2b8c89a3e52d4ee05bd1a0e05dfdb10",
+  "target_id": "proposition"
+}
