@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "cdb6e1600fcbab3e417e4f6f5c7bc85515c955bdcb4eb449d3bc1b7c1ef5fb3c",
-      "source": {
-        "revision": "2b73cd2643c4278b059408bbd452abc1b7b7ac2c",
-        "path": "README.md",
-        "sha256": "bea6377143c6a5c0a578b4b64e0af1e2c2b8c89a3e52d4ee05bd1a0e05dfdb10",
-        "authors": [
-          "S. A. Burr",
-          "Paul Erdős",
-          "R. L. Graham",
-          "V. T. Sós"
-        ],
-        "locator": "Section 6, printed p. 273 (PDF p. 11), paragraph beginning “On the other hand” after Theorem 6.3, the final displayed four-cycle inequality in that paragraph. The definition is in Section 1, printed pp. 263–264.",
-        "prior_credit": "Burr, Erdős, Graham and Sós posed the four-cycle question and gave a construction with an edge bound derived from a triple-system extremal function. Sárközy and Selkow proved a superlinear color bound for connected bipartite graphs that are not complete bipartite and explicitly left the four-cycle case open."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist a real constant $\\varepsilon>0$ such that for every sufficiently large integer $n$, there is a simple undirected graph $G$ on exactly $n$ vertices with $|E(G)|\\ge \\varepsilon n^2$ whose edges can be colored with at most $n$ colors so that the four edges of every copy of $C_4$ in $G$ have pairwise distinct colors?",
@@ -38,7 +23,46 @@
           "title": "Burr、Erdős、Graham 和 Sós 的稠密图彩虹四圈问题",
           "value": "形式化这一问题可以准确判断固定正边密度与线性数量的颜色能否同时实现，并明确异色约束覆盖每个四圈。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "提高 N 可以省去有限多个小 n。边数阈值可以向上取整。非边上的函数取值可以任取，闭游走中的重复顶点被排除，有弦的四圈仍计入。",
+        "correspondence": {
+          "conclusion": "每个见证图的边数至少为 εn²。全图至多使用 n 种边颜色，每个四圈的四条圈边两两异色，包括带弦的四圈。",
+          "correspondence": "固定稿和管理及发布 JSON 的双语公式逐式相符，KaTeX 0.19.1 严格模式渲染了 34 处公式。向上取整与删边给出两种边数表述的等价性。Lean 的反向一致性表达无向边着色。",
+          "definitions": "第 263–264 页定义 χ_S 为在指定顶点数和边数的图上使每个 L 副本的边颜色无重复所需的最少颜色数。原文明确按一般子图计数。",
+          "hypotheses": "存在一个与 n 无关的实数 ε > 0，随后存在自然数 N。对每个 n ≥ N 选择恰有 n 个顶点的无向简单图及其配色。",
+          "reviewer": "site-review-i1wBSshA60JS4K4ap9qK99HVcHA3qPt_P8VsOBpjwcc",
+          "scope": "同页三元组极值函数 g(n;7,4) 的 o(n²) 问题独立于 C₄ 末式。其前两个 C₄ 构造的边数用 g(n;7,4) 或 r₄(n) 表述。定理 6.3 处理 P₄，定理 6.4 处理 k ≥ 5 的 Pₖ。Sárközy 与 Selkow 的定理 4 排除了完全二分图，随后所指的开放情形属于更强的比值发散问题。",
+          "source_statement": "原版印刷第 273 页（PDF 第 11 页）定理 6.3 后 “On the other hand” 段以 “we could have” 提问，末式为 χ_S(n, εn², C₄) ≤ n。Erdős 问题 810 的等价表述明确给出所有充分大的 n。"
+        },
+        "dependencies": "此 sourceRevision 的 GitHub 原稿和 Target.lean 与本地文件逐字节相同。Lean 源只导入 Mathlib。本次核对书面出处和命题内容，Lean 验证由题仓流程负责。",
+        "domains": "n 与 N 为自然数，ε 与用于比较的边数为实数。顶点和可用颜色用 Fin n 编号，边由无向简单图的邻接关系给出。",
+        "evidence": {
+          "audit_sha256": "34984e2ff7a70d95e5ca7d6aebe4b9774d49f80192ec6fc488844e64035520e0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "051a52d463f53391854a95628889c56ce472d9e4e5f87fb658a0c63a50a54854"
+        },
+        "nonvacuity": "任意 N 都有无穷多个更大的 n。固定的正 ε 对无界阶数要求二次边数，因此空图或次二次边数的图族均不能满足。",
+        "preparer": "site-publication-2b73cd2643c4278b059408bbd452abc1b7b7ac2c",
+        "reviewer": "site-review-i1wBSshA60JS4K4ap9qK99HVcHA3qPt_P8VsOBpjwcc",
+        "source_sha256": "bea6377143c6a5c0a578b4b64e0af1e2c2b8c89a3e52d4ee05bd1a0e05dfdb10",
+        "target_digest": "cdb6e1600fcbab3e417e4f6f5c7bc85515c955bdcb4eb449d3bc1b7c1ef5fb3c"
+      },
+      "source": {
+        "authors": [
+          "S. A. Burr",
+          "Paul Erdős",
+          "R. L. Graham",
+          "V. T. Sós"
+        ],
+        "locator": "Section 6, printed p. 273 (PDF p. 11), paragraph beginning “On the other hand” after Theorem 6.3, the final displayed four-cycle inequality in that paragraph. The definition is in Section 1, printed pp. 263–264.",
+        "path": "README.md",
+        "prior_credit": "Burr, Erdős, Graham and Sós posed the four-cycle question and gave a construction with an edge bound derived from a triple-system extremal function. Sárközy and Selkow proved a superlinear color bound for connected bipartite graphs that are not complete bipartite and explicitly left the four-cycle case open.",
+        "revision": "2b73cd2643c4278b059408bbd452abc1b7b7ac2c",
+        "sha256": "bea6377143c6a5c0a578b4b64e0af1e2c2b8c89a3e52d4ee05bd1a0e05dfdb10"
+      },
+      "state": "ready",
+      "target_digest": "cdb6e1600fcbab3e417e4f6f5c7bc85515c955bdcb4eb449d3bc1b7c1ef5fb3c"
     }
   }
 }

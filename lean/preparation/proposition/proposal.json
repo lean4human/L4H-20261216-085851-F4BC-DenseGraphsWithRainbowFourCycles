@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a real constant $\\varepsilon>0$ such that for every sufficiently large integer $n$",
+      "id": "positive-density-and-tail",
+      "lean_fragment": "  ∃ ε : ℝ, 0 < ε ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "恰有 $n$ 个顶点的无向简单图 $G$",
+      "id": "graph-order",
+      "lean_fragment": "∃ G : SimpleGraph (Fin n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$|E(G)|\\ge \\varepsilon n^2$",
+      "id": "quadratic-edge-bound",
+      "lean_fragment": "ε * (n : ℝ) ^ 2 ≤ (G.edgeSet.ncard : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "能用至多 $n$ 种颜色给边着色",
+      "id": "palette-size",
+      "lean_fragment": "∃ color : Fin n → Fin n → Fin n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A copy of $C_4$ consists of four distinct vertices $a,b,c,d$ with edges $ab,bc,cd,da$. All such cycles are counted, including cycles with chords.",
+      "id": "four-cycle-definition",
+      "lean_fragment": "def isFourCycle {n : ℕ} (G : SimpleGraph (Fin n)) (a b c d : Fin n) : Prop :=\n  pairwiseDistinctFour a b c d ∧\n    G.Adj a b ∧ G.Adj b c ∧ G.Adj c d ∧ G.Adj d a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "使 $G$ 中每个四圈 $C_4$ 的四条边两两异色",
+      "id": "pairwise-distinct-colors",
+      "lean_fragment": "def hasRainbowFourCycles {n : ℕ} (G : SimpleGraph (Fin n))\n    (color : Fin n → Fin n → Fin n) : Prop :=\n  (∀ u v, G.Adj u v → color u v = color v u) ∧\n    ∀ a b c d, isFourCycle G a b c d →\n      pairwiseDistinctFour (color a b) (color b c) (color c d) (color d a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The question is whether $\\chi_S(n,\\lceil\\varepsilon n^2\\rceil,C_4)\\le n$ for some fixed $\\varepsilon>0$ and every sufficiently large $n$. Deleting edges preserves the condition, so the edge count may equivalently be stated as a lower bound.",
+      "id": "rounding-and-deletion",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ ε : ℝ, 0 < ε ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n    ∃ G : SimpleGraph (Fin n), ∃ color : Fin n → Fin n → Fin n,\n      ε * (n : ℝ) ^ 2 ≤ (G.edgeSet.ncard : ℝ) ∧ hasRainbowFourCycles G color",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2b73cd2643c4278b059408bbd452abc1b7b7ac2c",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target specifies the fixed positive density, the bound on colors, and the condition on every four-cycle. A proof or refutation would answer the question.",
+      "credit": "Burr, Erdős, Graham and Sós posed this question on page 273 of their 1989 paper and gave a construction with an edge bound from a triple-system extremal function. Sárközy and Selkow later proved a superlinear color bound for connected bipartite graphs outside the complete bipartite family.",
+      "motivation": "A graph of positive edge density has many four-cycles. The question asks whether at most as many colors as vertices suffice to give the four edges of each cycle distinct colors.",
+      "statement": "Does there exist a real constant $\\varepsilon>0$ such that for every sufficiently large integer $n$, there is a simple undirected graph $G$ on exactly $n$ vertices with $|E(G)|\\ge \\varepsilon n^2$ whose edges can be colored with at most $n$ colors so that the four edges of every copy of $C_4$ in $G$ have pairwise distinct colors?",
+      "title": "The Burr–Erdős–Graham–Sós problem on rainbow four-cycles in dense graphs"
+    },
+    "zh": {
+      "contribution": "Lean 命题明确了固定正密度、颜色上限和所有四圈的异色条件。证明或否证这个命题即可回答原问。",
+      "credit": "Burr、Erdős、Graham 和 Sós 在 1989 年论文第 273 页提出此问，并用三元组系统的极值函数给出一个四圈着色构造的边数下界。Sárközy 与 Selkow 后来对完全二分图以外的连通二分图给出了超线性的颜色下界。",
+      "motivation": "正边密度的图含有大量四圈。题目问的是能否用至多与顶点数相同的颜色，使每个四圈的四条边两两异色。",
+      "statement": "是否存在实常数 $\\varepsilon>0$，使得对每个足够大的整数 $n$，都存在一个恰有 $n$ 个顶点的无向简单图 $G$，满足 $|E(G)|\\ge \\varepsilon n^2$，且能用至多 $n$ 种颜色给边着色，使 $G$ 中每个四圈 $C_4$ 的四条边两两异色？",
+      "title": "Burr、Erdős、Graham 和 Sós 的稠密图彩虹四圈问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-085851-F4BC-DenseGraphsWithRainbowFourCycles",
+  "review_scope": {
+    "boundary_cases": "提高 N 可以省去有限多个小 n。边数阈值可以向上取整。非边上的函数取值可以任取，闭游走中的重复顶点被排除，有弦的四圈仍计入。",
+    "correspondence": {
+      "conclusion": "每个见证图的边数至少为 εn²。全图至多使用 n 种边颜色，每个四圈的四条圈边两两异色，包括带弦的四圈。",
+      "correspondence": "固定稿和管理及发布 JSON 的双语公式逐式相符，KaTeX 0.19.1 严格模式渲染了 34 处公式。向上取整与删边给出两种边数表述的等价性。Lean 的反向一致性表达无向边着色。",
+      "definitions": "第 263–264 页定义 χ_S 为在指定顶点数和边数的图上使每个 L 副本的边颜色无重复所需的最少颜色数。原文明确按一般子图计数。",
+      "hypotheses": "存在一个与 n 无关的实数 ε > 0，随后存在自然数 N。对每个 n ≥ N 选择恰有 n 个顶点的无向简单图及其配色。",
+      "reviewer": "site-review-i1wBSshA60JS4K4ap9qK99HVcHA3qPt_P8VsOBpjwcc",
+      "scope": "同页三元组极值函数 g(n;7,4) 的 o(n²) 问题独立于 C₄ 末式。其前两个 C₄ 构造的边数用 g(n;7,4) 或 r₄(n) 表述。定理 6.3 处理 P₄，定理 6.4 处理 k ≥ 5 的 Pₖ。Sárközy 与 Selkow 的定理 4 排除了完全二分图，随后所指的开放情形属于更强的比值发散问题。",
+      "source_statement": "原版印刷第 273 页（PDF 第 11 页）定理 6.3 后 “On the other hand” 段以 “we could have” 提问，末式为 χ_S(n, εn², C₄) ≤ n。Erdős 问题 810 的等价表述明确给出所有充分大的 n。"
+    },
+    "dependencies": "此 sourceRevision 的 GitHub 原稿和 Target.lean 与本地文件逐字节相同。Lean 源只导入 Mathlib。本次核对书面出处和命题内容，Lean 验证由题仓流程负责。",
+    "domains": "n 与 N 为自然数，ε 与用于比较的边数为实数。顶点和可用颜色用 Fin n 编号，边由无向简单图的邻接关系给出。",
+    "nonvacuity": "任意 N 都有无穷多个更大的 n。固定的正 ε 对无界阶数要求二次边数，因此空图或次二次边数的图族均不能满足。",
+    "preparer": "site-publication-2b73cd2643c4278b059408bbd452abc1b7b7ac2c",
+    "reviewer": "site-review-i1wBSshA60JS4K4ap9qK99HVcHA3qPt_P8VsOBpjwcc",
+    "source_sha256": "bea6377143c6a5c0a578b4b64e0af1e2c2b8c89a3e52d4ee05bd1a0e05dfdb10",
+    "target_digest": "cdb6e1600fcbab3e417e4f6f5c7bc85515c955bdcb4eb449d3bc1b7c1ef5fb3c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. A. Burr",
+      "Paul Erdős",
+      "R. L. Graham",
+      "V. T. Sós"
+    ],
+    "locator": "Section 6, printed p. 273 (PDF p. 11), paragraph beginning “On the other hand” after Theorem 6.3, the final displayed four-cycle inequality in that paragraph. The definition is in Section 1, printed pp. 263–264.",
+    "path": "README.md",
+    "prior_credit": "Burr, Erdős, Graham and Sós posed the four-cycle question and gave a construction with an edge bound derived from a triple-system extremal function. Sárközy and Selkow proved a superlinear color bound for connected bipartite graphs that are not complete bipartite and explicitly left the four-cycle case open.",
+    "revision": "2b73cd2643c4278b059408bbd452abc1b7b7ac2c",
+    "sha256": "bea6377143c6a5c0a578b4b64e0af1e2c2b8c89a3e52d4ee05bd1a0e05dfdb10"
+  },
+  "source_digest": "bea6377143c6a5c0a578b4b64e0af1e2c2b8c89a3e52d4ee05bd1a0e05dfdb10",
+  "sources": {
+    "README.md": {
+      "sha256": "bea6377143c6a5c0a578b4b64e0af1e2c2b8c89a3e52d4ee05bd1a0e05dfdb10"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The four entries are pairwise distinct. -/\ndef pairwiseDistinctFour {α : Type*} (a b c d : α) : Prop :=\n  a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d\n\n/-- The vertices are distinct and the four cycle edges are present. -/\ndef isFourCycle {n : ℕ} (G : SimpleGraph (Fin n)) (a b c d : Fin n) : Prop :=\n  pairwiseDistinctFour a b c d ∧\n    G.Adj a b ∧ G.Adj b c ∧ G.Adj c d ∧ G.Adj d a\n\n/-- Edge colors agree under reversal and are pairwise distinct on each four-cycle. -/\ndef hasRainbowFourCycles {n : ℕ} (G : SimpleGraph (Fin n))\n    (color : Fin n → Fin n → Fin n) : Prop :=\n  (∀ u v, G.Adj u v → color u v = color v u) ∧\n    ∀ a b c d, isFourCycle G a b c d →\n      pairwiseDistinctFour (color a b) (color b c) (color c d) (color d a)\n\ndef wishpool_target_prop : Prop :=\n  ∃ ε : ℝ, 0 < ε ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n    ∃ G : SimpleGraph (Fin n), ∃ color : Fin n → Fin n → Fin n,\n      ε * (n : ℝ) ^ 2 ≤ (G.edgeSet.ncard : ℝ) ∧ hasRainbowFourCycles G color\n",
+    "state": "preparing",
+    "target_digest": "cdb6e1600fcbab3e417e4f6f5c7bc85515c955bdcb4eb449d3bc1b7c1ef5fb3c"
+  },
+  "target_id": "proposition"
+}
